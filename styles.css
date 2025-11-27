@@ -1,0 +1,749 @@
+:root{
+	--bg-1: #0f1724; /* dark indigo */
+	--accent-1: #7c3aed; /* violet */
+	--accent-2: #06b6d4; /* cyan */
+	--card-bg: rgba(255,255,255,0.98);
+	--muted: #6b7280;
+	--glass: rgba(255,255,255,0.05);
+	--sidebar-space-desktop: 220px;
+	--sidebar-space-1000: 160px;
+	--sidebar-space-760: 88px;
+}
+html,body{height:100%;}
+body{
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	margin:0; color:#0b1220; background:linear-gradient(180deg,#f7f9fc 0%, #eef6fb 100%);
+	-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.site-wrapper{ min-height:100%; padding:28px 20px; box-sizing:border-box }
+.container{ width:95%; max-width:1200px; margin:0 auto; background:transparent; padding:24px 0; position:relative }
+h1,h2,h3{ margin:0 0 8px 0; font-weight:700; color:#0b1220 }
+
+/* Topbar */
+.site-header{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 18px; background:linear-gradient(90deg,var(--accent-1) 0%, rgba(124,58,237,0.8) 40%, rgba(6,182,212,0.6) 100%); color:#fff; border-radius:12px }
+
+#pvImage{ /* not previously declared; modal image uses transform transition already inline */ }
+.pv-image.transitioning{ transition: transform .28s ease, opacity .22s ease; }
+.pv-image.out-left{ transform: translateX(-20%); opacity:0 }
+.pv-image.out-right{ transform: translateX(20%); opacity:0 }
+.pv-image.in-left{ transform: translateX(-20%); opacity:0 }
+.pv-image.in-right{ transform: translateX(20%); opacity:0 }
+
+/* Ensure modal image has will-change for smoother animations */
+#pvImage{ will-change: transform, opacity; }
+
+/* Photo viewer control buttons: semi-transparent black background with white text/icons */
+#pvClose,
+#pvPrev,
+#pvNext,
+#pvZoomIn,
+#pvZoomOut{
+	background: rgba(0,0,0,0.55) !important;
+	color: #fff !important;
+	border: none !important;
+	box-shadow: 0 8px 24px rgba(2,6,23,0.24);
+	backdrop-filter: blur(6px);
+	transition: opacity .12s ease, transform .12s ease, box-shadow .12s ease;
+}
+#pvClose{ padding:6px 10px; border-radius:8px; }
+#pvPrev, #pvNext{ padding:8px 12px; border-radius:8px; }
+#pvZoomIn, #pvZoomOut{ padding:6px 10px; border-radius:8px; }
+
+#pvClose:hover, #pvPrev:hover, #pvNext:hover, #pvZoomIn:hover, #pvZoomOut:hover,
+#pvClose:focus, #pvPrev:focus, #pvNext:focus, #pvZoomIn:focus, #pvZoomOut:focus{
+	opacity: 0.95 !important;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 34px rgba(2,6,23,0.32);
+}
+
+/* Make the controls slightly smaller on mobile */
+@media (max-width:520px){
+	#pvPrev, #pvNext{ padding:6px 8px; }
+	#pvZoomIn, #pvZoomOut, #pvClose{ padding:6px 8px; }
+}
+/* Keep header fixed at the top so logo/title/logout remain visible while scrolling */
+.site-header{ position:fixed; top:0; left:0; right:0; z-index:2147483800; border-radius:0; box-shadow:0 6px 20px rgba(2,6,23,0.12); background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-1) 40%, var(--accent-2) 100%) }
+
+/* Prevent page content from being overlapped by the fixed header */
+.site-wrapper{ padding-top:96px }
+@media (max-width:760px){ .site-wrapper{ padding-top:110px } }
+
+/* When the vertical admin sidebar is active, offset the header so its
+   brand (logo + title) and logout button are not covered by the sidebar. */
+.has-top-sidebar .site-header, .has-left-sidebar .site-header{
+	padding-left: 140px; /* leave room for the fixed sidebar */
+}
+@media (max-width:1000px){ .has-top-sidebar .site-header, .has-left-sidebar .site-header{ padding-left: 120px } }
+@media (max-width:760px){ .has-top-sidebar .site-header, .has-left-sidebar .site-header{ padding-left: 88px } }
+.brand{ display:flex; align-items:center; gap:12px }
+.header-right{ margin-left:auto }
+.header-right .logout-link{ color:rgba(255,255,255,0.98); font-weight:800; text-decoration:none; padding:6px 10px; border-radius:8px; background:rgba(255,255,255,0.06) }
+.header-right .logout-link:hover{ background:rgba(255,255,255,0.12) }
+
+.brand .logo{ width:56px; height:56px; border-radius:50%; background:transparent; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:800; font-size:18px; box-sizing:border-box; overflow:hidden; padding:0; box-shadow:0 6px 18px rgba(2,6,23,0.12) }
+
+/* Show the original logo photo (no color filter) and clip to the circle */
+.brand .logo img{ width:100%; height:100%; object-fit:cover; display:block; filter:none }
+
+/* Responsive: slightly smaller logo on narrow screens */
+@media (max-width:520px){ .brand .logo{ width:48px; height:48px } }
+.brand .title{ font-size:18px; font-weight:800 }
+nav{ display:flex; gap:8px; align-items:center }
+nav a{ text-decoration:none; color:rgba(255,255,255,0.92); padding:8px 12px; border-radius:10px; font-weight:700 }
+nav a.cta{ background:rgba(255,255,255,0.12); color:#fff }
+
+/* Preview banner shown when admin previews pages as user */
+.preview-banner{ width:100%; box-sizing:border-box; padding:8px 12px; background:linear-gradient(90deg,#f59e0b,#ef4444); color:#fff; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px }
+.preview-banner .banner-close{ background:transparent; border:none; color:#fff; font-weight:800; cursor:pointer; padding:6px 8px; border-radius:6px }
+
+/* One-time welcome flash on homepage */
+.flash-welcome{ background:linear-gradient(90deg,#10b981,#06b6d4); color:#fff; padding:10px 12px; border-radius:8px; margin:12px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:800 }
+.flash-welcome .banner-close{ background:transparent; border:none; color:#fff; font-weight:800; cursor:pointer; padding:6px 8px; border-radius:6px }
+
+/* Header search (shown on destinations page for users) */
+.header-search{ display:inline-flex; align-items:center; gap:8px; margin-left:12px }
+.header-search input[type=search]{ padding:9px 12px; border-radius:8px; border:1px solid rgba(15,23,42,0.06); width:260px; box-sizing:border-box; height:40px; font-size:14px }
+.header-search button{ padding:0 12px; border-radius:8px; border:none; background:rgba(255,255,255,0.08); cursor:pointer; display:flex; align-items:center; justify-content:center; height:40px; line-height:1; font-size:16px }
+.header-search button:hover{ background:rgba(255,255,255,0.12) }
+/* clear-search removed */
+
+/* Header nav buttons: ensure Beranda / Login / Daftar are aligned and consistent */
+.site-header nav a.nav-btn{ display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; border-radius:8px; color:#fff; text-decoration:none; font-weight:800 }
+.site-header nav a.nav-btn.cta{ background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color:#fff }
+.site-header nav a.nav-btn:not(.cta){ background: transparent }
+.site-header nav a.nav-btn + a.nav-btn{ margin-left:6px }
+
+/* When showing Login to guests, remove the visual CTA/hover effects but keep link clickable */
+.site-header nav a.nav-btn.no-effect,
+.site-header nav a.nav-btn.no-effect.cta{
+	background: transparent !important;
+	box-shadow: none !important;
+	transition: none !important;
+	color: rgba(255,255,255,0.92) !important;
+}
+.site-header nav a.nav-btn.no-effect:hover,
+.site-header nav a.nav-btn.no-effect:focus,
+.site-header nav a.nav-btn.no-effect:active{
+	background: transparent !important;
+	transform: none !important;
+	opacity: 0.98;
+}
+
+/* Cart badge in header */
+.cart-count{ display:inline-block; min-width:18px; height:18px; line-height:18px; padding:0 6px; border-radius:12px; background:#a80000; color:#fff; font-size:12px; font-weight:800; text-align:center; margin-left:6px }
+.cart-count.zero{ background: rgba(255,255,255,0.12); color: #fff; opacity:0.9 }
+.cart-icon{ font-size:18px; display:inline-block }
+
+/* Add-to-cart button on cards */
+.add-cart{ margin-left:8px; padding:6px; border-radius:8px; background:transparent; color:var(--accent-1); border:none; cursor:pointer; font-size:20px; line-height:1; }
+.add-cart[data-tooltip]::after{ display:none; }
+.card .cart-action{ display:flex; align-items:center; gap:6px; margin-top:8px }
+.card .cart-action > div{ display:flex; align-items:center; gap:6px }
+/* make quantity input and add-cart icon align neatly */
+.cart-action .qty-inline{ height:36px; box-sizing:border-box; }
+.cart-action .add-cart{ margin-left:4px; display:inline-flex; align-items:center; justify-content:center; padding:4px; }
+/* homepage qty controls */
+.home-qty-wrap{ display:inline-flex; align-items:center; gap:6px; margin-left:4px }
+
+/* Cart page header styling */
+.cart-header-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; margin-bottom:14px; }
+.cart-subtitle{ font-size:18px; font-weight:700; color:#0b1220 }
+.cart-meta{ color:var(--muted); font-size:14px }
+.home-qty-wrap .home-qty-decr,
+.home-qty-wrap .home-qty-incr{
+	background:transparent; border:none; color:#0b1220; font-weight:400; font-size:14px; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; cursor:pointer;
+}
+.home-qty-wrap .home-qty-decr:hover, .home-qty-wrap .home-qty-incr:hover{ background: rgba(2,6,23,0.04); }
+.home-qty-input{ min-width:28px; width:40px; display:inline-block; text-align:center; font-weight:400; font-size:14px; height:28px; padding:4px; border-radius:6px; border:1px solid #e6e9ef; box-sizing:border-box }
+.home-qty-wrap[data-id] { margin-left:6px }
+
+/* Tooltip via data-tooltip attribute */
+[data-tooltip]{ position:relative }
+[data-tooltip]::after{ content: attr(data-tooltip); position:absolute; left:50%; transform:translateX(-50%); bottom:calc(100% + 8px); background:rgba(2,6,23,0.9); color:#fff; padding:6px 8px; border-radius:6px; font-size:13px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .12s ease; z-index:10004 }
+[data-tooltip]:hover::after{ opacity:1 }
+
+/* Search result count text */
+.search-count{ margin-top:12px; color:var(--muted); font-weight:700 }
+@media (max-width:760px){ .header-search input[type=search]{ width:140px } }
+
+/* Top-right admin action bar (placed inside header) */
+.top-right-actions{ display:flex; gap:8px; align-items:center }
+.top-right-actions .btn{ padding:8px 12px; border-radius:10px; background:rgba(255,255,255,0.95); color:#0b1220; font-weight:700; box-shadow:0 6px 18px rgba(11,15,30,0.06) }
+.top-right-actions .btn.cta{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff }
+
+/* Home icon (part of header) */
+.btn.icon-home{ display:flex; align-items:center; gap:10px; background:transparent; padding:6px }
+.btn.icon-home img{ width:38px; height:38px; border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(11,15,30,0.08) }
+.btn.icon-home span{ font-family: 'Georgia', serif; font-size:13px; color:#111827; background:#fff; padding:6px 10px; border-radius:999px; box-shadow:0 6px 18px rgba(2,6,23,0.06); font-weight:700 }
+
+/* Cards & grid */
+.card-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; margin-top:18px }
+.card{ background:var(--card-bg); border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(2,6,23,0.06); }
+.card h4{ margin:0 0 8px 0 }
+.card p{ margin:0 0 10px 0; color:var(--muted); font-size:14px }
+.place-thumb{ width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:12px; cursor:pointer }
+
+/* Password reveal wrapper + button */
+.pw-wrap{ position:relative; display:flex; align-items:center }
+.pw-wrap .pw-input{ width:100%; padding-right:44px }
+.pw-toggle{ position:absolute; right:8px; background:transparent; border:none; cursor:pointer; font-size:18px; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px }
+.pw-toggle:focus{ outline: 2px solid rgba(124,58,237,0.18); }
+.pw-toggle.visible{ color:#0b1220 }
+.pw-toggle svg{ display:block; width:18px; height:18px; color:rgba(11,15,30,0.7); }
+.pw-toggle.visible svg{ color:rgba(11,15,30,0.98); }
+
+.place-thumb{ transition: transform .36s cubic-bezier(.2,.9,.3,1), box-shadow .36s ease, filter .24s ease; will-change: transform; display:block }
+.place-thumb.transitioning{ transition: transform .36s cubic-bezier(.2,.9,.3,1), opacity .26s ease, box-shadow .36s ease }
+
+/* Slide/fade swap helpers used when changing thumbnail images */
+.place-thumb.out-left{ transform: translateX(-20%); opacity:0 }
+.place-thumb.out-right{ transform: translateX(20%); opacity:0 }
+.place-thumb.in-left{ transform: translateX(-20%); opacity:0 }
+.place-thumb.in-right{ transform: translateX(20%); opacity:0 }
+
+.card:hover .place-thumb{ transform: translateY(-6px) scale(1.035); filter: brightness(1.03); box-shadow: 0 18px 40px rgba(2,6,23,0.12); }
+
+/* Thumbnail + checkbox layout */
+.order-item-checkbox{ width:18px; height:18px; margin-right:8px; cursor:pointer; accent-color: var(--accent-1); }
+
+/* Thumbnail arrow controls ("<" and ">") — semi-transparent by default */
+.thumb-controls button{ background: rgba(255,255,255,0.78); color: #0b1220; border: 1px solid rgba(11,15,30,0.06); padding:6px 10px; border-radius:8px; cursor:pointer; opacity:0.82; transition: opacity .16s ease, transform .12s ease, box-shadow .14s ease; backdrop-filter: blur(4px); }
+.thumb-controls button:hover, .thumb-controls button:focus{ opacity:1; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(2,6,23,0.08); }
+.thumb-controls .thumb-left, .thumb-controls .thumb-right{ min-width:40px; min-height:36px; display:inline-flex; align-items:center; justify-content:center; font-weight:800 }
+
+@media (max-width:520px){ .thumb-controls button{ padding:6px 8px; min-width:34px; min-height:32px; opacity:0.9 } }
+
+/* Subtle 'shine' sweep across the card on hover */
+.card{ position:relative; }
+.card::after{ content:''; position:absolute; left:-60%; top:0; width:60%; height:100%; pointer-events:none; transform: skewX(-20deg) translateX(-100%); background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); transition: transform 820ms cubic-bezier(.2,.9,.3,1), opacity .28s ease; mix-blend-mode:overlay; opacity:0 }
+.card:hover::after{ transform: skewX(-20deg) translateX(300%); opacity:1 }
+
+@media (hover: none){
+	.place-thumb{ transition: none; transform: none !important; box-shadow: none !important }
+	.card::after{ display:none }
+}
+
+/* Forms */
+form label{ display:block; margin-top:12px; color:var(--muted); font-size:13px }
+input[type=text], input[type=password], input[type=number], textarea, select{ width:100%; padding:12px 14px; box-sizing:border-box; border:1px solid rgba(15,23,42,0.06); border-radius:10px; background:#fff }
+button, .btn{ margin-top:8px; padding:10px 12px; border:none; border-radius:10px; cursor:pointer; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff; font-weight:700 }
+.btn.secondary{ background:#fff; color:#0b1220; border:1px solid rgba(15,23,42,0.04) }
+
+/* Hero section on homepage */
+.hero{ background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.03)); padding:18px; border-radius:12px; margin-bottom:12px }
+.hero .lead{ font-size:18px; color:#0b1220; margin-top:6px }
+.hero .btn{ padding:12px 18px; font-size:16px; border-radius:10px; box-shadow:0 12px 40px rgba(2,6,23,0.06) }
+/* subtle pulse animation for CTA */
+@keyframes pulseCta{ 0%{ box-shadow:0 6px 18px rgba(124,58,237,0.18); transform:translateY(0) } 50%{ box-shadow:0 18px 48px rgba(124,58,237,0.12); transform:translateY(-3px) } 100%{ box-shadow:0 6px 18px rgba(124,58,237,0.18); transform:translateY(0) } }
+.hero .btn:hover{ animation: pulseCta 900ms ease-in-out both }
+
+/* badges */
+.badge{ display:inline-block; padding:6px 8px; border-radius:999px; font-weight:800; font-size:12px; color:#fff }
+.badge-popular{ background:linear-gradient(90deg,#ff8a00,#ff3d00) }
+.badge-new{ background:linear-gradient(90deg,#06b6d4,#0ea5a4) }
+
+/* small meta helpers in cards */
+.helper{ color:var(--muted); font-size:13px; margin-top:6px }
+
+
+/* small helper classes */
+.muted{ color:var(--muted); font-size:14px }
+.error{ color:#a80000; font-weight:700 }
+.success{ color:#006600; font-weight:700 }
+.place-checkbox{ display:block; margin-top:8px }
+.qty-input{ width:80px; padding:8px; border-radius:6px; border:1px solid rgba(15,23,42,0.06) }
+
+/* small screens */
+@media (max-width:900px){
+	.site-header{ flex-direction:column; align-items:flex-start; gap:12px }
+	.top-right-actions{ order:3 }
+}
+
+@media (max-width:520px){
+	.btn.icon-home span{ display:none }
+	.place-thumb{ height:120px }
+}
+
+/* Cheer animation shown on admin homepage under greeting */
+.cheer-animation{ display:flex; gap:14px; justify-content:center; align-items:flex-end; margin:12px 0 6px 0 }
+.cheer-emoji{ font-size:34px; display:inline-block; transform-origin:50% 50%; animation: cheerFloat 2200ms ease-in-out infinite; animation-delay: calc(var(--i) * 160ms); cursor:default }
+.cheer-emoji:hover{ transform: scale(1.18); }
+@keyframes cheerFloat{
+	0%{ transform: translateY(0) rotate(0deg) }
+	25%{ transform: translateY(-12px) rotate(-8deg) }
+	50%{ transform: translateY(0) rotate(0deg) }
+	75%{ transform: translateY(-8px) rotate(8deg) }
+ 100%{ transform: translateY(0) rotate(0deg) }
+}
+@media (max-width:520px){ .cheer-emoji{ font-size:28px } }
+
+/* Fixed footer shown on all pages */
+.site-footer{
+	position:fixed;
+	left:0; right:0; bottom:0;
+	background:rgba(11,17,32,0.95);
+	color:#e6eef8;
+	text-align:center;
+	padding:10px 12px;
+	font-size:13px;
+	z-index:2147483630;
+	display:flex; align-items:center; justify-content:center;
+}
+
+/* prevent page content from being overlapped by the fixed footer */
+.site-wrapper{ padding-bottom:90px; }
+
+.site-footer .site-footer-inner{ display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap }
+.site-footer .by{ color:rgba(230,238,248,0.9); margin-left:6px }
+.site-footer .social{ display:flex; gap:8px; align-items:center; margin-left:8px }
+.site-footer .social-link{ color:#ffffff !important; display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; border:1px solid rgba(255,255,255,0.9); background:transparent; box-sizing:border-box; padding:4px }
+.site-footer .social-link svg{ width:18px; height:18px }
+.site-footer .social-link:hover{ color:#ffffff; background:rgba(255,255,255,0.06) }
+.site-footer .social-handle{ margin-left:6px; font-weight:700 }
+
+/* Ensure footer icons are visible even when admin mode hides other images/svg */
+.site-footer img, .site-footer svg{ display:inline-block !important; vertical-align:middle }
+.has-left-sidebar .site-footer img, .has-left-sidebar .site-footer svg{ display:inline-block !important }
+.site-footer .social-link svg{ width:18px; height:18px; display:inline-block }
+.site-footer .social-link{ color:#ffffff !important }
+.site-footer .social-link svg, .site-footer .social-link path, .site-footer .social-link rect{ stroke:currentColor; fill:currentColor }
+
+/* Use image icons from /icons and render them circular at 1cm size */
+.site-footer .social-link img{ width:1cm; height:1cm; border-radius:50%; object-fit:cover; display:inline-block }
+
+/* Left vertical admin sidebar (Canva-like) */
+.left-sidebar{
+	position:fixed;
+	left:12px;
+	top:88px;
+	width:132px; /* increased to fit larger icons */
+	display:flex;
+	flex-direction:column;
+	gap:12px;
+	align-items:center;
+	padding: calc(10px + 2cm) 8px; /* move buttons down by 2cm total */
+	background: transparent !important;
+	border-radius:14px;
+	box-shadow:0 14px 36px rgba(2,6,23,0.12);
+	z-index:2147483600; /* keep sidebar behind header */
+	transform: translateZ(0); /* create stacking context */
+	will-change: transform, opacity;
+	pointer-events: auto;
+}
+.left-sidebar .sidebar-toggle{ background:transparent; border:none; color:rgba(11,15,30,0.6); padding:6px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; cursor:pointer }
+.left-sidebar .sidebar-toggle:hover{ background:rgba(255,255,255,0.06); box-shadow:0 6px 18px rgba(11,15,30,0.06) }
+.sidebar-item{
+	width:96px;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	gap:6px;
+	text-decoration:none;
+	color:rgba(11,15,30,0.7);
+	padding:6px 0 10px 0; /* reduce horizontal padding so no pill background visible */
+	border-radius:0; /* anchor itself has no rounded background */
+	transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+	position:relative;
+	overflow:visible;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+.sidebar-item .icon{ width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; box-shadow:0 14px 36px rgba(2,6,23,0.14); background:linear-gradient(135deg,var(--accent-1),var(--accent-2)); border:3px solid rgba(255,255,255,0.95); overflow:hidden }
+.sidebar-item .icon img{ width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; filter:none }
+.sidebar-item .label{ font-size:11px; color:#2b3440; font-weight:700; text-align:center }
+.sidebar-item:hover{ transform:translateY(-3px); }
+.sidebar-item.active{ background:transparent; }
+.sidebar-item.active .icon{ /* keep icon highlight only */ box-shadow:0 10px 26px rgba(11,15,30,0.08); }
+
+/* Click/press visual feedback */
+.sidebar-item:active,
+.sidebar-item.clicked{ transform: translateX(6px) scale(0.995); }
+.sidebar-item .ripple{ position:absolute; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.18); transform:scale(0); pointer-events:none; }
+@keyframes rippleAnim{ to{ transform:scale(12); opacity:0; } }
+.sidebar-item.home-item:active,
+.sidebar-item.home-item.clicked,
+.sidebar-item.home-item.active{
+	/* apply highlight on the circular icon only */
+	background: transparent;
+}
+
+/* Ensure the vertical/top-sidebar variant also shows a blue active state (slightly softer) */
+.has-top-sidebar .left-sidebar .sidebar-item.home-item:active,
+.has-top-sidebar .left-sidebar .sidebar-item.home-item.clicked,
+.has-top-sidebar .left-sidebar .sidebar-item.home-item.active{
+	box-shadow: 0 10px 28px rgba(24,119,242,0.28);
+	background: rgba(24,119,242,0.07);
+}
+
+/* Extend the same active/click styling to all sidebar items so the current
+   page has a consistent blue ambient highlight. Slightly lower intensity
+   compared to the explicit home-item rules above. */
+.sidebar-item:active,
+.sidebar-item.clicked,
+.sidebar-item.active{
+	/* no global rectangular highlight; icon receives circular highlight */
+}
+
+.has-top-sidebar .left-sidebar .sidebar-item:active,
+.has-top-sidebar .left-sidebar .sidebar-item.clicked,
+.has-top-sidebar .left-sidebar .sidebar-item.active{
+	box-shadow: 0 10px 28px rgba(24,119,242,0.28);
+	background: rgba(24,119,242,0.07);
+}
+.sidebar-item .ripple.animate{ animation:rippleAnim 600ms ease-out forwards; }
+
+/* Make the visual hover/active effect circular by applying it to the inner .icon */
+.sidebar-item .icon:hover{ transform: translateY(-3px); box-shadow: 0 12px 34px rgba(11,15,30,0.12); }
+.sidebar-item.clicked .icon,
+.sidebar-item:active .icon,
+.sidebar-item.active .icon{
+	transform: translateY(-3px) scale(1.06);
+	box-shadow: 0 18px 44px rgba(24,119,242,0.36);
+	background: rgba(24,119,242,0.09);
+	border-color: rgba(255,255,255,0.98);
+	}
+
+/* Upload proof image preview (6cm x 8cm) */
+.proof-preview-wrap{ margin-top:10px; display:block }
+.proof-preview{ width:6cm; height:8cm; object-fit:cover; border-radius:8px; border:1px solid rgba(15,23,42,0.06); background:#f6f7f9; display:block }
+.proof-preview.hidden{ display:none }
+}
+
+/* subtle circular glow around active icon */
+.sidebar-item.active .icon::after,
+.sidebar-item.clicked .icon::after,
+.sidebar-item:active .icon::after{
+	content: '';
+	position: absolute;
+	left: -8px; right: -8px; top: -8px; bottom: -8px;
+	border-radius: 50%;
+	pointer-events: none;
+	box-shadow: 0 14px 40px rgba(24,119,242,0.14);
+	opacity: 1;
+	transition: opacity .18s ease, box-shadow .18s ease;
+}
+
+/* Make sidebar compact on small screens */
+@media (max-width:760px){
+	.left-sidebar{ left:8px; top:70px; width:58px; padding:8px }
+	.sidebar-item{ width:48px }
+	.sidebar-item .label{ display:none }
+}
+
+/* Render the admin sidebar as a fixed left column (menurun/vertical).
+   The sidebar anchors at the top and stretches down while content is offset.
+   This ensures buttons appear stacked top-to-bottom. */
+.has-top-sidebar .left-sidebar{
+	position:fixed;
+	left:0;
+	top:0;
+	bottom:0;
+	width:152px; /* match larger left-sidebar in top layout */
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:flex-start;
+	gap:12px;
+	padding: calc(14px + 2cm) 8px; /* move buttons down by 2cm total */
+	overflow: hidden; /* clip child shadows/ripples so they don't render outside sidebar edge */
+	border-radius:0 8px 8px 0;
+	background: transparent !important;
+	box-shadow:0 6px 30px rgba(2,6,23,0.12);
+	z-index:2147483600; /* lower than header so header overlays sidebar */
+}
+.has-top-sidebar .left-sidebar .sidebar-toggle{ width:44px; height:44px; margin-bottom:6px }
+.has-top-sidebar .left-sidebar .sidebar-item{ width:100%; display:flex; flex-direction:column; align-items:center; gap:6px; padding:6px 0; border-radius:0; background: transparent !important; box-shadow: none !important; }
+.has-top-sidebar .left-sidebar .sidebar-item .icon{ width:72px; height:72px; border-radius:50%; }
+.has-top-sidebar .left-sidebar .sidebar-item .icon img{ width:72px; height:72px }
+.has-top-sidebar .left-sidebar .sidebar-item .label{ display:block; font-size:12px; font-weight:700; text-align:center; color:#0b1220 }
+
+/* Offset page content so the vertical sidebar doesn't overlap */
+.has-top-sidebar .site-wrapper{ padding-left:140px; transition:padding-left .18s ease; }
+@media (max-width:1000px){ .has-top-sidebar .site-wrapper{ padding-left:120px } }
+@media (max-width:760px){ .has-top-sidebar .site-wrapper{ padding-left:88px } }
+
+/* Ensure sidebar icons and labels are visible and high-contrast in top-bar mode */
+.has-top-sidebar .left-sidebar .sidebar-item{ background:transparent; color:inherit }
+.has-top-sidebar .left-sidebar .sidebar-item .label{ color:#ffffff !important; text-shadow:0 1px 0 rgba(0,0,0,0.45) }
+.has-top-sidebar .left-sidebar .sidebar-item .icon{ display:flex !important; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--accent-1),var(--accent-2)); box-shadow:0 6px 18px rgba(2,6,23,0.12) }
+.has-top-sidebar .left-sidebar .sidebar-item .icon img{ display:block !important; filter:none !important; opacity:1 !important }
+.has-top-sidebar .left-sidebar .sidebar-item:hover{ transform:translateY(-3px); box-shadow:0 10px 26px rgba(2,6,23,0.12); background:rgba(255,255,255,0.03) }
+.has-top-sidebar .left-sidebar .sidebar-item.active{ background:rgba(255,255,255,0.04); }
+
+/* If some global admin-mode rules hide images (e.g., .has-left-sidebar img), make sure
+	the top-sidebar icons remain visible when has-top-sidebar is used */
+.has-top-sidebar img{ display:inline-block !important; visibility:visible !important }
+
+/* Exception: ensure left-sidebar icons remain visible even when admin-mode hides other images */
+.has-left-sidebar .left-sidebar .icon,
+.has-left-sidebar .left-sidebar .icon img{
+	display:flex !important;
+	visibility:visible !important;
+}
+
+/* Override: make sidebar labels blue in top-sidebar (vertical) mode */
+.has-top-sidebar .left-sidebar .sidebar-item .label{
+	color: #1877F2 !important;
+	text-shadow: none !important;
+}
+
+/* Tooltip removed: do not show duplicate label on hover (per user request) */
+.left-sidebar .sidebar-item[data-label]::after,
+.left-sidebar.sidebar-collapsed .sidebar-item[data-label]::after,
+.sidebar-collapsed .left-sidebar .sidebar-item[data-label]::after{
+	display:none !important;
+}
+
+/* Collapsed sidebar state (icons-only) */
+.sidebar-collapsed .left-sidebar{ width:64px; padding:8px; left:12px }
+.sidebar-collapsed .left-sidebar .label{ display:none }
+.sidebar-collapsed .left-sidebar .icon{ width:44px; height:44px }
+.sidebar-collapsed .sidebar-item.home-item .icon{ /* removed special cm sizing to keep icons consistent */ }
+.sidebar-collapsed .has-left-sidebar .site-wrapper{ margin-left:88px }
+
+/* When sidebar is expanded */
+.left-sidebar{ transition: width .18s ease, transform .18s ease }
+.sidebar-collapsed .left-sidebar{ transition: width .18s ease }
+
+/* FORCE: ensure no rectangular/pill background remains on sidebar items;
+   highlight must be circular and applied to the .icon only. */
+.sidebar-item,
+.has-top-sidebar .left-sidebar .sidebar-item,
+.left-sidebar .sidebar-item{
+	background: transparent !important;
+}
+.has-top-sidebar .left-sidebar .sidebar-item:hover,
+.has-top-sidebar .left-sidebar .sidebar-item.active,
+.sidebar-item:hover,
+.sidebar-item.active{
+	background: transparent !important;
+}
+/* Ensure icon is strictly square so border-radius:50% is perfectly circular */
+.sidebar-item .icon{
+	width: 72px !important;
+	height: 72px !important;
+	border-radius: 50% !important;
+}
+
+/* Force icon to be perfectly circular and remove any inner padding that can
+   make the visual appear oval. Ensure the img fills the icon and is clipped. */
+.sidebar-item .icon{
+	box-sizing: border-box !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+.sidebar-item .icon img{
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	display: block !important;
+	border-radius: 50% !important;
+}
+/* also ensure home-specific and top-sidebar variants obey the same rules */
+.sidebar-item.home-item .icon,
+.has-top-sidebar .left-sidebar .sidebar-item .icon{
+	width: 72px !important;
+	height: 72px !important;
+	border-radius: 50% !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+}
+
+/* Offset main content when sidebar is present to avoid overlap */
+.has-left-sidebar .site-wrapper{ padding-left:120px; transition:padding-left .18s ease; }
+
+/* Wider layout for checkout page so cart/summary has more space */
+.checkout-wide{ max-width:1400px; }
+
+/* Order list styling for checkout */
+.order-list{ display:flex; flex-direction:column; gap:12px; margin-top:12px }
+.order-item{ display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; background: #fff; border:1px solid rgba(15,23,42,0.04) }
+.order-item-name{ font-weight:800; flex:1 }
+.order-item-qty, .order-item-price, .order-item-line{ color:var(--muted); font-size:14px; white-space:nowrap }
+.order-item-checkbox{ width:18px; height:18px; margin-right:8px }
+
+/* Payment icons used in checkout (bank logos) — make them smaller and aligned */
+.payment-icon{
+	width:28px;
+	height:28px;
+	object-fit:contain;
+	vertical-align:middle;
+	margin:0 8px 0 6px;
+}
+@media (max-width:520px){ .payment-icon{ width:20px; height:20px; margin-right:6px; } }
+
+/* When list is larger, make order items wrap sensibly on small screens */
+@media (max-width:760px){ .order-item{ flex-direction:column; align-items:flex-start } .order-item-qty, .order-item-price, .order-item-line{ white-space:normal } }
+@media (max-width:1000px){
+	.has-left-sidebar .site-wrapper{ padding-left:96px; }
+}
+@media (max-width:760px){
+	.has-left-sidebar .site-wrapper{ padding-left:72px; }
+}
+
+/* Ensure pages that use `.container` (many templates) don't have their content
+   overlap the fixed left sidebar. We add left padding to the container when
+   sidebar is active, and reduce it responsively. */
+.has-left-sidebar .container{
+	/* use padding-left so the page width remains 100% and avoid horizontal scrollbar */
+	padding-left: var(--sidebar-space-desktop);
+	transition:padding-left .18s ease;
+	position:relative;
+	z-index:0; /* keep content below the fixed sidebar */
+}
+@media (max-width:1000px){
+	.has-left-sidebar .container{ padding-left: var(--sidebar-space-1000); }
+}
+@media (max-width:760px){
+	/* when screen is narrow, ensure container still leaves room so it doesn't cover sidebar labels */
+	.has-left-sidebar .container{ padding-left: var(--sidebar-space-760); }
+}
+
+/* ADMIN MODE: hide icons in header/sidebar for admin view and show labels only */
+.has-left-sidebar .left-sidebar .icon{ display:none !important }
+.has-left-sidebar .site-header img{ display:none !important }
+
+/* Aggressive: hide all images in admin mode (includes thumbnails, payment icons, etc.) */
+.has-left-sidebar img{ display:none !important }
+
+/* Exceptions: allow preview thumbnails and modal images to display in admin pages */
+.has-left-sidebar #imagePreviews img,
+.has-left-sidebar .image-previews img,
+.has-left-sidebar .preview-item img,
+.has-left-sidebar #pvImage,
+.has-left-sidebar .place-thumb,
+.has-left-sidebar .thumb-list img {
+	display: block !important;
+}
+
+/* Also hide any inline SVGs, picture/source elements and any children inside .icon containers */
+.has-left-sidebar svg{ display:none !important }
+.has-left-sidebar picture, .has-left-sidebar source{ display:none !important }
+.has-left-sidebar .icon, .has-left-sidebar .icon *{ display:none !important }
+
+/* Exception: always show the header brand logo even in admin preview (admin mode hides many images) */
+.has-left-sidebar .brand .logo img{ display:inline-block !important; visibility:visible !important }
+
+/* Remove background images in sidebar items if any */
+.has-left-sidebar .sidebar-item{ background-image:none !important }
+
+/* When icons removed, show labels in a vertical column with more width */
+.has-left-sidebar .left-sidebar{ width:180px; align-items:flex-start; padding:12px 14px }
+.has-left-sidebar .sidebar-item{ flex-direction:row; gap:12px; width:100%; padding:8px 10px }
+.has-left-sidebar .sidebar-item .label{ display:block; font-size:14px }
+.has-left-sidebar .sidebar-toggle{ width:36px; height:36px; margin-bottom:6px }
+
+/* Login page uses same layout as other pages; ensure no extra top margin so forms match register styles */
+.login-page .container form{ margin-top:0 }
+
+/* When both layout markers are present (script adds both), ensure the
+   top-sidebar padding override (which moves buttons down) wins. */
+.has-top-sidebar.has-left-sidebar .left-sidebar{
+	padding: calc(14px + 2cm) 8px; /* keep the 2cm downward offset */
+}
+
+/* compact/collapsed still works: when collapsed, hide labels again */
+.sidebar-collapsed .has-left-sidebar .left-sidebar{ width:64px; align-items:center }
+.sidebar-collapsed .has-left-sidebar .sidebar-item{ flex-direction:column; gap:6px; padding:6px }
+.sidebar-collapsed .has-left-sidebar .sidebar-item .label{ display:none }
+
+/* Image previews for file inputs (add_place / edit_place) */
+/* Previews container */
+#imagePreviews, .image-previews{ display:flex; gap:12px; flex-wrap:wrap; margin-top:8px }
+#imagePreviews > div, .image-previews > div{ box-sizing:border-box }
+#imagePreviews .preview-item, .image-previews .preview-item{ flex: 0 0 130px; max-width:150px; width:130px; box-sizing:border-box }
+#imagePreviews img, .image-previews img{ width:100%; height:100px; object-fit:cover; border-radius:8px; display:block }
+#imagePreviews .preview-item > div, .image-previews .preview-item > div{ font-size:12px; margin-top:6px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+
+/* Add button box for image previews */
+.add-wrap{ box-sizing:border-box; display:flex; align-items:center; justify-content:center; flex: 0 0 130px; max-width:150px; aspect-ratio:1 / 1; border:2px dashed #cbd5e1; border-radius:6px; margin-right:8px; margin-bottom:8px }
+.add-wrap .add-button{ width:64px; height:64px; font-size:32px; border-radius:6px; border:none; background:#eef2ff; cursor:pointer; display:inline-flex; align-items:center; justify-content:center }
+/* interactive states for add buttons */
+.add-wrap .add-button{
+	transition: transform 160ms ease, box-shadow 160ms ease, background 220ms ease, color 160ms ease;
+	color: #0b1220;
+}
+.add-wrap .add-button:hover{
+	transform: translateY(-4px);
+	box-shadow: 0 10px 30px rgba(11,15,30,0.12);
+	background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+	color: #fff;
+}
+.add-wrap .add-button:active{
+	transform: translateY(-1px) scale(0.985);
+}
+.add-wrap .add-button:focus{
+	outline: 3px solid rgba(124,58,237,0.18);
+	outline-offset: 2px;
+}
+
+/* small overlay remove button */
+.preview-item{ position:relative; display:flex; flex-direction:column; }
+.preview-item .preview-remove{ position:absolute; left:8px; top:8px; width:28px; height:28px; border-radius:50%; border:none; background:rgba(0,0,0,0.6); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1; z-index:25; box-shadow:0 6px 18px rgba(2,6,23,0.12); }
+
+.preview-item .preview-view{ margin-top:8px; padding:8px 6px; border-radius:8px; border:none; background:#fff; cursor:pointer; font-size:13px; color:#0b1220; box-shadow:0 6px 18px rgba(2,6,23,0.06) }
+.preview-item .preview-view:hover{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff }
+
+/* preview remove button small styling */
+.preview-item .preview-remove{ display:block; width:100%; box-sizing:border-box }
+
+/* Placeholder hints: italic and slightly transparent */
+input::placeholder, textarea::placeholder, select::placeholder{
+	font-style:italic;
+	opacity:0.65;
+}
+
+/* small helper for location text on cards */
+.meta.location{ margin-top:6px; color:var(--muted); font-size:13px }
+
+
+/* Places table: ensure long text wraps and columns keep layout without overlapping */
+.places-table{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:12px }
+.places-table thead th{ text-align:left; padding:10px; font-weight:700; border-bottom:1px solid rgba(11,15,30,0.06); vertical-align:top }
+.places-table tbody td{ padding:10px; vertical-align:top; border-bottom:1px solid rgba(11,15,30,0.04); color:var(--muted); }
+.places-table tbody td, .places-table thead th{ word-break:break-word; overflow-wrap:anywhere; white-space:normal }
+.places-table td.actions, .places-table th.actions{ width:110px; text-align:center }
+.places-table td.no, .places-table th.no{ width:48px }
+.places-table td.price, .places-table th.price{ width:110px }
+.places-table td.capacity, .places-table th.capacity{ width:90px }
+
+@media (max-width:900px){
+	.places-table thead{ display:none }
+	.places-table, .places-table tbody, .places-table tr, .places-table td{ display:block; width:100% }
+	.places-table tr{ margin-bottom:12px; border-bottom:1px dashed rgba(11,15,30,0.04) }
+	.places-table td{ padding:8px 6px }
+	.places-table td::before{ content: attr(data-label); font-weight:700; display:block; color:#0b1220; margin-bottom:6px }
+}
+
+/* Report sections spacing on reports.php */
+.report-section{ margin-top:28px; padding-top:18px; border-top:1px dashed rgba(11,15,30,0.06) }
+.report-section h3{ margin-bottom:12px }
+.report-section h4{ margin:8px 0 }
+.admin-section table, .user-section table, .places-section table { width:100%; border-collapse:collapse; margin-top:8px }
+.admin-section table thead th, .user-section table thead th, .places-section table thead th { text-align:left; padding:8px; border-bottom:1px solid rgba(11,15,30,0.06) }
+.admin-section table tbody td, .user-section table tbody td, .places-section table tbody td { padding:8px; border-bottom:1px solid rgba(11,15,30,0.04) }
+.admin-section .muted, .user-section .muted, .places-section .muted { color:var(--muted) }
+
+/* Modal styles for add/edit admin */
+.modal{ display:none; position:fixed; inset:0; align-items:center; justify-content:center; background:rgba(2,6,23,0.45); z-index:10005; padding:18px; }
+.modal.open{ display:flex; }
+.modal-content{ position:relative; width:100%; max-width:560px; background:#fff; padding:18px; border-radius:10px; box-shadow:0 18px 60px rgba(2,6,23,0.18); }
+.modal-content h4{ margin-top:0; margin-bottom:8px }
+.modal-close{ position:absolute; right:12px; top:10px; border:none; background:transparent; font-size:22px; line-height:1; cursor:pointer; color:#374151 }
+.modal [type="text"], .modal [type="password"], .modal textarea, .modal select{ width:100%; }
+.modal .muted{ margin-top:6px }
+@media (max-width:520px){ .modal-content{ padding:14px; border-radius:8px; } }
+
+/* Cart modal styles */
+#cartModal{ display:none }
+#cartModal .cart-item{ display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9 }
+#cartModal .cart-item .muted{ color:var(--muted) }
+#cartModal input.cart-qty{ width:68px; padding:6px; border-radius:6px; border:1px solid #e6e9ef }
+#cartModal #cartItems{ max-height:360px; overflow:auto }
+#cartModal #cartTotal{ font-size:15px }
+
+
+

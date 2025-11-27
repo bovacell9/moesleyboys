@@ -1,0 +1,495 @@
+2025-11-23T17:18:56+01:00 - edit_place: processed 1s.jpg, target=C:/xampp/uploads/foto obyek\Arena_Seluncur_Awan_Ajaib_01.jpg, last_error=""
+2025-11-23T17:22:51+01:00 - edit_place: processed 1s.jpg, target=C:/xampp/uploads/foto obyek\Gerbang_Vortex_Waktu_01.jpg, last_error=""
+2025-11-25T11:17:23+01:00 - edit_place: processed seluncur.jpg, target=C:/xampp/uploads/foto obyek\Gerbang_Vortex_Waktu_02.jpg, last_error=""
+2025-11-25T11:21:43+01:00 - edit_place: processed seluncur.jpg, target=C:/xampp/uploads/foto obyek\Pabrik_Emoji_Pasir_01.jpg, last_error=""
+2025-11-25T11:22:31+01:00 - edit_place: processed seluncur.jpg, target=C:/xampp/uploads/foto obyek\Pabrik_Emoji_Pasir_01.jpg, last_error=""
+2025-11-25T11:42:06+01:00 - add_place: processed banana boat.jpg, target=C:/xampp/uploads/foto obyek\Banana_Boat_01.jpg, errors=[]
+2025-11-25T11:44:14+01:00 - add_place: processed jetski.jpg, target=C:/xampp/uploads/foto obyek\Jetski_01.jpg, errors=[]
+2025-11-25T11:49:02+01:00 - add_place: processed jetski.jpg, target=C:/xampp/uploads/foto obyek\Jetski_01.jpg, errors=[]
+2025-11-25T11:51:39+01:00 - add_place: processed Flying Fish.jpg, target=C:/xampp/uploads/foto obyek\Flying_Fish_01.jpg, errors=[]
+2025-11-25T11:53:37+01:00 - add_place: processed Parasailing.jpg, target=C:/xampp/uploads/foto obyek\Parasailing_01.jpg, errors=[]
+2025-11-25T11:56:37+01:00 - add_place: processed perahu wisata.jpeg, target=C:/xampp/uploads/foto obyek\Perahu_Wisata_Boat_Tour_01.jpg, errors=[]
+2025-11-25T11:59:30+01:00 - add_place: processed ATV Beach Ride.jpg, target=C:/xampp/uploads/foto obyek\ATV_Beach_Ride_01.jpg, errors=[]
+2025-11-25T14:08:56+01:00 - edit_place: processed jetski.jpg, target=C:/xampp/uploads/foto obyek\Jetski_01.jpg, last_error=""
+2025-11-26T03:18:32+01:00 - add_place: processed Snorkeling.jpg, target=C:/xampp/uploads/foto obyek\Snorkeling_01.jpg, errors=[]
+2025-11-26T03:23:24+01:00 - add_place: processed Snorkeling.jpg, target=C:/xampp/uploads/foto obyek\Snorkeling_01.jpg, errors=[]
+2025-11-26T07:59:03+01:00 - add_place: processed Snorkeling.jpg, target=C:/xampp/uploads/foto obyek\Snorkeling_01.jpg, errors=[]
+2025-11-26T07:59:03+01:00 - add_place: processed Snorkeling 1.jpg, target=C:/xampp/uploads/foto obyek\Snorkeling_02.jpg, errors=[]
+2025-11-26T07:59:03+01:00 - add_place: processed Snorkeling 2.jpg, target=C:/xampp/uploads/foto obyek\Snorkeling_03.jpg, errors=[]
+2025-11-26T08:07:37+01:00 - add_place: processed Snorkeling 2.jpg, target=C:/xampp/uploads/foto obyek\aa_01.jpg, errors=[]
+2025-11-26T08:07:37+01:00 - add_place: processed Snorkeling 1.jpg, target=C:/xampp/uploads/foto obyek\aa_02.jpg, errors=[]
+2025-11-26T08:07:37+01:00 - add_place: processed Snorkeling 2.jpg, target=C:/xampp/uploads/foto obyek\aa_03.jpg, errors=[]
+2025-11-26T09:36:04+01:00 - edit_place: processed banana boat 1.jpeg, target=C:/xampp/uploads/foto obyek\Banana_Boat_02.jpg, last_error=""
+2025-11-26T09:36:27+01:00 - edit_place: processed banana boat 2.jpg, target=C:/xampp/uploads/foto obyek\Banana_Boat_03.jpg, last_error=""
+2025-11-26T09:36:27+01:00 - edit_place: processed banana boat 3.jpg, target=C:/xampp/uploads/foto obyek\Banana_Boat_04.jpg, last_error=""
+2025-11-26T09:36:27+01:00 - edit_place: processed banana boat 4.jpg, target=C:/xampp/uploads/foto obyek\Banana_Boat_05.jpg, last_error=""
+2025-11-26T09:37:57+01:00 - edit_place: processed Snorkeling.jpg, target=C:/xampp/uploads/foto obyek\Jetski_02.jpg, last_error=""
+2025-11-26T09:40:29+01:00 - edit_place: processed jetski 1.jpg, target=C:/xampp/uploads/foto obyek\Jetski_02.jpg, last_error=""
+2025-11-26T09:40:29+01:00 - edit_place: processed jetski 2.jpg, target=C:/xampp/uploads/foto obyek\Jetski_03.jpg, last_error=""
+2025-11-26T09:40:29+01:00 - edit_place: processed jetski 3.jpg, target=C:/xampp/uploads/foto obyek\Jetski_04.jpg, last_error=""
+2025-11-26T09:40:29+01:00 - edit_place: processed jetski 4.jpg, target=C:/xampp/uploads/foto obyek\Jetski_05.jpg, last_error=""
+2025-11-26T09:45:47+01:00 - Incoming edit POST id=12 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-26T09:45:47+01:00 - edit_place: processed Flying Fish 1.jpg, target=C:/xampp/uploads/foto obyek\Flying_Fish_02.jpg, last_error=""
+2025-11-26T09:45:47+01:00 - edit_place: processed Flying Fish 2.jpg, target=C:/xampp/uploads/foto obyek\Flying_Fish_03.jpg, last_error=""
+2025-11-26T09:45:47+01:00 - edit_place: processed Flying Fish 3.jpg, target=C:/xampp/uploads/foto obyek\Flying_Fish_04.jpg, last_error=""
+2025-11-26T09:45:47+01:00 - edit_place: processed Flying Fish 4.jpg, target=C:/xampp/uploads/foto obyek\Flying_Fish_05.jpg, last_error=""
+2025-11-26T09:51:02+01:00 - Incoming edit POST id=13 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-26T09:51:02+01:00 - pre-upload dump POST=array (
+  '_csrf' => '193b3c09600c7c0a4f68020869da5503bd9b6e4ddea5bc90c28f08825805265a',
+  'name' => 'Parasailing',
+  'category' => 'Wahana Udara',
+  'location' => 'Pantai luas dengan pembatas aman',
+  'price' => '300000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Pengunjung terbang dengan parasut besar sambil ditarik speedboat, menikmati panorama dari ketinggian.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => 'Parasailing 1.jpg',
+      1 => 'Parasailing 2.jpg',
+    ),
+    'type' => 
+    array (
+      0 => 'image/jpeg',
+      1 => 'image/jpeg',
+    ),
+    'tmp_name' => 
+    array (
+      0 => 'C:\\xampp\\tmp\\php1569.tmp',
+      1 => 'C:\\xampp\\tmp\\php156A.tmp',
+    ),
+    'error' => 
+    array (
+      0 => 0,
+      1 => 0,
+    ),
+    'size' => 
+    array (
+      0 => 121338,
+      1 => 97977,
+    ),
+  ),
+)
+2025-11-26T09:51:02+01:00 - edit_place: processed Parasailing 1.jpg, target=C:/xampp/uploads/foto obyek\Parasailing_02.jpg, last_error=""
+2025-11-26T09:51:02+01:00 - edit_place: processed Parasailing 2.jpg, target=C:/xampp/uploads/foto obyek\Parasailing_03.jpg, last_error=""
+2025-11-26T10:00:17+01:00 - Incoming edit POST id=14 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-26T10:00:17+01:00 - pre-upload dump POST=array (
+  '_csrf' => '193b3c09600c7c0a4f68020869da5503bd9b6e4ddea5bc90c28f08825805265a',
+  'name' => 'Perahu Wisata / Boat Tour',
+  'category' => 'Wisata Jelajah',
+  'location' => 'Pantai dengan pulau-pulau kecil',
+  'price' => '50000.00',
+  'satuan' => 'Orang',
+  'capacity' => '10',
+  'description' => 'Menyusuri area pantai atau hopping island dengan perahu kayu atau speedboat.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => 'Perahu Wisata 1.jpg',
+      1 => 'Perahu Wisata 2.jpg',
+      2 => 'Perahu Wisata 3.jpg',
+    ),
+    'type' => 
+    array (
+      0 => 'image/jpeg',
+      1 => 'image/jpeg',
+      2 => 'image/jpeg',
+    ),
+    'tmp_name' => 
+    array (
+      0 => 'C:\\xampp\\tmp\\php8C69.tmp',
+      1 => 'C:\\xampp\\tmp\\php8C7A.tmp',
+      2 => 'C:\\xampp\\tmp\\php8C7B.tmp',
+    ),
+    'error' => 
+    array (
+      0 => 0,
+      1 => 0,
+      2 => 0,
+    ),
+    'size' => 
+    array (
+      0 => 201657,
+      1 => 78039,
+      2 => 215822,
+    ),
+  ),
+)
+2025-11-26T10:00:17+01:00 - edit_place: processed Perahu Wisata 1.jpg, target=C:/xampp/uploads/foto obyek\Perahu_Wisata_Boat_Tour_02.jpg, last_error=""
+2025-11-26T10:00:17+01:00 - edit_place: processed Perahu Wisata 2.jpg, target=C:/xampp/uploads/foto obyek\Perahu_Wisata_Boat_Tour_03.jpg, last_error=""
+2025-11-26T10:00:17+01:00 - edit_place: processed Perahu Wisata 3.jpg, target=C:/xampp/uploads/foto obyek\Perahu_Wisata_Boat_Tour_04.jpg, last_error=""
+2025-11-26T10:02:38+01:00 - Incoming edit POST id=15 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-26T10:02:38+01:00 - pre-upload dump POST=array (
+  '_csrf' => '193b3c09600c7c0a4f68020869da5503bd9b6e4ddea5bc90c28f08825805265a',
+  'name' => 'ATV Beach Ride',
+  'category' => 'Wahana Darat',
+  'location' => 'Jalur pasir pantai khusus',
+  'price' => '150000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Mengendarai ATV melewati jalur pasir pantai, memberikan sensasi off-road ringan.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => 'ATV Beach Ride 1.jpg',
+      1 => 'ATV Beach Ride 2.jpg',
+      2 => 'ATV Beach Ride 3.jpg',
+      3 => 'ATV Beach Ride 4.jpg',
+    ),
+    'type' => 
+    array (
+      0 => 'image/jpeg',
+      1 => 'image/jpeg',
+      2 => 'image/jpeg',
+      3 => 'image/jpeg',
+    ),
+    'tmp_name' => 
+    array (
+      0 => 'C:\\xampp\\tmp\\phpB0E3.tmp',
+      1 => 'C:\\xampp\\tmp\\phpB0E4.tmp',
+      2 => 'C:\\xampp\\tmp\\phpB0E5.tmp',
+      3 => 'C:\\xampp\\tmp\\phpB0E6.tmp',
+    ),
+    'error' => 
+    array (
+      0 => 0,
+      1 => 0,
+      2 => 0,
+      3 => 0,
+    ),
+    'size' => 
+    array (
+      0 => 63849,
+      1 => 123149,
+      2 => 92643,
+      3 => 123471,
+    ),
+  ),
+)
+2025-11-26T10:02:38+01:00 - edit_place: processed ATV Beach Ride 1.jpg, target=C:/xampp/uploads/foto obyek\ATV_Beach_Ride_02.jpg, last_error=""
+2025-11-26T10:02:38+01:00 - edit_place: processed ATV Beach Ride 2.jpg, target=C:/xampp/uploads/foto obyek\ATV_Beach_Ride_03.jpg, last_error=""
+2025-11-26T10:02:38+01:00 - edit_place: processed ATV Beach Ride 3.jpg, target=C:/xampp/uploads/foto obyek\ATV_Beach_Ride_04.jpg, last_error=""
+2025-11-26T10:02:38+01:00 - edit_place: processed ATV Beach Ride 4.jpg, target=C:/xampp/uploads/foto obyek\ATV_Beach_Ride_05.jpg, last_error=""
+2025-11-26T19:07:09+01:00 - add_place: processed Perahu Wisata 1.jpg, target=C:/xampp/uploads/foto obyek\dsfdsf_01.jpg, errors=[]
+2025-11-27T00:16:44+01:00 - Incoming edit POST id=9 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:16:44+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Banana Boat',
+  'category' => 'Wahana Air',
+  'location' => 'Blok B (wahana Air)',
+  'price' => '50000.00',
+  'satuan' => 'Orang',
+  'capacity' => '7',
+  'description' => 'Perahu karet panjang ditarik speedboat, memberikan sensasi melaju cepat sambil “digoyang” ombak.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:17:44+01:00 - Incoming edit POST id=10 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:17:44+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Jetski',
+  'category' => 'Wahana Adrenalin',
+  'location' => 'Blok B (wahana Air)',
+  'price' => '200000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Aktivitas mengendarai sepeda motor air di area yang sudah ditentukan, cocok bagi yang suka kecepatan.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:18:15+01:00 - Incoming edit POST id=12 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:18:15+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Flying Fish',
+  'category' => 'Wahana Terbang',
+  'location' => 'Blok C (Wahana Udara)',
+  'price' => '120000.00',
+  'satuan' => 'Paket',
+  'capacity' => '3',
+  'description' => 'Perahu karet berbentuk seperti sayap yang “terangkat” ke udara saat ditarik speedboat.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:18:44+01:00 - Incoming edit POST id=12 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:18:44+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Flying Fish',
+  'category' => 'Wahana Udara',
+  'location' => 'Blok C (Wahana Udara)',
+  'price' => '120000.00',
+  'satuan' => 'Paket',
+  'capacity' => '3',
+  'description' => 'Perahu karet berbentuk seperti sayap yang “terangkat” ke udara saat ditarik speedboat.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:18:58+01:00 - Incoming edit POST id=13 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:18:58+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Parasailing',
+  'category' => 'Wahana Udara',
+  'location' => 'Blok C (Wahana Udara)',
+  'price' => '300000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Pengunjung terbang dengan parasut besar sambil ditarik speedboat, menikmati panorama dari ketinggian.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:19:30+01:00 - Incoming edit POST id=14 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:19:30+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Perahu Wisata / Boat Tour',
+  'category' => 'Wahana Air',
+  'location' => 'Blok B (Wahana Air)',
+  'price' => '50000.00',
+  'satuan' => 'Orang',
+  'capacity' => '10',
+  'description' => 'Menyusuri area pantai atau hopping island dengan perahu kayu atau speedboat.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:20:06+01:00 - Incoming edit POST id=15 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:20:06+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'ATV Beach Ride',
+  'category' => 'Wahana Darat',
+  'location' => 'Blok A (Wahana Darat)',
+  'price' => '150000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Mengendarai ATV melewati jalur pasir pantai, memberikan sensasi off-road ringan.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:20:33+01:00 - Incoming edit POST id=10 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:20:33+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Jetski',
+  'category' => 'Blok Air',
+  'location' => 'Blok B (Wahana Air)',
+  'price' => '200000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Aktivitas mengendarai sepeda motor air di area yang sudah ditentukan, cocok bagi yang suka kecepatan.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
+2025-11-27T00:20:54+01:00 - Incoming edit POST id=10 POST=["_csrf","name","category","location","price","satuan","capacity","description"] FILES_keys=["images"]
+2025-11-27T00:20:54+01:00 - pre-upload dump POST=array (
+  '_csrf' => '919c19b0e364e362232defa6e7f8dc17183b255b1bf82a9ca55c3904116d5f3b',
+  'name' => 'Jetski',
+  'category' => 'Wahana Air',
+  'location' => 'Blok B (Wahana Air)',
+  'price' => '200000.00',
+  'satuan' => 'Paket',
+  'capacity' => '2',
+  'description' => 'Aktivitas mengendarai sepeda motor air di area yang sudah ditentukan, cocok bagi yang suka kecepatan.',
+) FILES=array (
+  'images' => 
+  array (
+    'name' => 
+    array (
+      0 => '',
+    ),
+    'type' => 
+    array (
+      0 => '',
+    ),
+    'tmp_name' => 
+    array (
+      0 => '',
+    ),
+    'error' => 
+    array (
+      0 => 4,
+    ),
+    'size' => 
+    array (
+      0 => 0,
+    ),
+  ),
+)
